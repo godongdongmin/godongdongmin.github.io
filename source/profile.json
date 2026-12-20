@@ -122,6 +122,8 @@
   "projects": [
     {
       "id": "printer-arm",
+      "home_video": "files/printer-arm-teaser.mp4",
+      "home_poster": "assets/printer-arm-teaser-poster.jpg",
       "title": "3D Printer Part Removal Robot Arm: IK Control & Reinforcement Learning (Ongoing)",
       "dates": "2026 – Present",
       "role": "Robot Arm Hardware, Teleoperation & Sim-to-Real RL",
@@ -141,7 +143,7 @@
       "thumbnail_width": 1600,
       "thumbnail_height": 900,
       "photo_alt": "Placeholder: photos of the 3D printer part removal robot arm will be added",
-      "link_label": "Project details (in progress)",
+      "link_label": "Project details & video (in progress)",
       "figures": [
         {
           "url": "assets/printer-arm/photo-placeholder.svg",
@@ -149,16 +151,18 @@
           "height": 900,
           "alt": "Placeholder for a photo of the robot arm and 3D printer workspace",
           "caption": "Photo of the robot arm and printer workspace will be added."
-        },
-        {
-          "url": "assets/printer-arm/video-placeholder.svg",
-          "width": 1600,
-          "height": 900,
-          "alt": "Placeholder for a demonstration video",
-          "caption": "Demonstration video will be added."
         }
       ],
-      "videos": []
+      "videos": [
+        {
+          "id": "ik-teleop",
+          "title": "VR IK teleoperation test",
+          "url": "files/printer-arm-ik-teleop.mp4",
+          "poster": "assets/printer-arm/ik-teleop-poster.jpg",
+          "portrait": false,
+          "caption": "70 sec · Mixed-reality view from a Meta Quest headset: robot start-up, initial positioning, then IK teleoperation of the arm with the Quest controller. The on-screen label shows the current stage. Ongoing test."
+        }
+      ]
     },
     {
       "id": "ai-sapiens-k1",
