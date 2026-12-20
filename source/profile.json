@@ -203,10 +203,10 @@
       "role": "PPO Baseline & Off-Policy FastSAC Adaptation",
       "description": "Extended my experience with human walking models to humanoid locomotion in Isaac Lab. Compared PPO with off-policy FastSAC across five training seeds per method. FastSAC reached a common evaluation target in 72.8% less training time.",
       "details": [
-        "Ran the Cyclo Lab PPO baseline and adapted FastSAC to the same K1 robot, observations, actions, rewards, and environment settings.",
-        "Trained PPO to the example configuration's 10,000 iterations. Compared five training seeds per method over a common 330-minute interval, separating checkpoint selection from held-out testing.",
-        "Reduced the time to reach the common evaluation target of 49.2007 by 72.8%: PPO 211.8 min versus FastSAC 57.5 min, averaged across five training seeds. The target is PPO's mean evaluation episode score at the end of the 330-minute comparison interval, averaged across its five seeds.",
-        "Reduced mean planar velocity tracking RMSE by 20.5% in held-out flat-ground simulation tests, selecting each model by the highest mean evaluation episode score across the full 330-minute comparison interval at five-minute intervals."
+        "Adapted off-policy FastSAC to the K1 locomotion task in Cyclo Lab and compared it with the PPO baseline.",
+        "Compared five training seeds per method over a common 330-minute training interval.",
+        "Reduced the time to reach a common evaluation target by 72.8%: PPO 211.8 min versus FastSAC 57.5 min, averaged across five training seeds. The target is PPO's mean evaluation episode score at the end of the 330-minute interval.",
+        "Reduced mean planar velocity tracking RMSE by 20.5% in held-out flat-ground simulation tests."
       ],
       "cv_details": [
         "Adapted off-policy FastSAC to K1 in Isaac Lab; compared with Cyclo Lab's example PPO setup across five seeds per method.",
@@ -576,7 +576,7 @@
       "description": "Motion-aware assistance for a rehabilitation-assist wearable robot, from high-level control development and integration to live demonstrations at CES 2025.",
       "details": [
         "Developed and integrated motion-state recognition and target assistance-force generation for walking, stopping, and transitions between sitting and standing.",
-        "Operated live demonstrations, responded to unexpected on-site situations, and managed the robot and batteries between demonstrations."
+        "Operated live demonstrations at the CES 2025 booth."
       ],
       "url": "projects/ces-2025/index.html",
       "thumbnail": "assets/ces-2025-booth.jpg",
@@ -601,7 +601,7 @@
       ],
       "cv_details": [
         "Developed and integrated motion recognition and assistance-force generation for walking and sit-to-stand transitions.",
-        "Operated live demonstrations and handled unexpected on-site situations."
+        "Operated live demonstrations at the CES 2025 booth."
       ]
     }
   ],
