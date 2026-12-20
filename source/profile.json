@@ -130,12 +130,12 @@
       "description": "Developing a self-built 5-DOF robot arm with a multi-finger hand to remove finished parts from a 3D printer. The project combines IK-based control and VR teleoperation with reinforcement-learning policies trained in Isaac Sim / Isaac Lab.",
       "details": [
         "Built a 5-DOF arm with AK60-6 actuators, controlled through a Raspberry Pi running ROS 2, a Teensy microcontroller and a CAN bus.",
-        "Implemented IK control with Meta Quest teleoperation and MoveIt 2 / FCL collision checking.",
+        "Implemented IK control with Meta Quest VR teleoperation.",
         "Applied CAD-based gravity-compensation feedforward to joints J2–J4.",
         "Training a printer-door-opening policy in Isaac Sim / Isaac Lab by distilling a state-based PPO teacher into an RGB-image policy (DAgger). Real-robot testing is in progress."
       ],
       "cv_details": [
-        "Developing a self-built 5-DOF arm with a multi-finger hand for 3D printer part removal: IK control, Quest teleoperation and MoveIt 2 collision checking.",
+        "Developing a self-built 5-DOF arm and hand for 3D printer part removal: IK control and Quest VR teleoperation.",
         "Training an RGB door-opening policy in Isaac Lab (PPO teacher to DAgger student); real-robot testing in progress."
       ],
       "url": "projects/printer-arm/index.html",
@@ -182,17 +182,15 @@
       ],
       "teleop_points": [
         "Input: the Quest app streams the right-controller pose and button states to the Pi over a WebSocket. Controller height and rotation set the end-effector target, the thumbstick moves it across the table plane, and a clutch button lets the operator reposition the controller.",
-        "Planning on the Pi: a constrained IK solver computes joint targets within joint-limit and velocity bounds, and MoveIt 2 / FCL checks every candidate for collisions with the robot itself and the surrounding fixtures before it is applied.",
-        "Execution: ROS 2 nodes on the Pi send joint targets over USB to a Teensy, which drives the five AK60-6 actuators over CAN with joint limits and gravity-compensation feedforward. The grip button closes the Amazing Hand through its servo bus.",
-        "Feedback: robot state and a 3D preview of the arm stream back to the headset, and MediaMTX forwards the webcam and the printer's built-in camera as WebRTC video panels in mixed reality.",
-        "Access: the robot is read-only by default; one authenticated session must explicitly take control before any command is accepted."
+        "Planning on the Pi: a constrained IK solver turns the controller target into joint targets.",
+        "Execution: ROS 2 nodes on the Pi send joint targets over USB to a Teensy, which drives the five AK60-6 actuators over CAN with gravity-compensation feedforward. The grip button closes the Amazing Hand through its servo bus.",
+        "Feedback: robot state and a 3D preview of the arm stream back to the headset, and MediaMTX forwards the webcam and the printer's built-in camera as WebRTC video panels in mixed reality."
       ],
       "sim2real_points": [
         "Digital twin: the printer with its hinged door, the arm and a reduced hand model are rebuilt from CAD, and the simulated camera is fitted to frames from the real camera so both views line up.",
         "Teacher policy: PPO with privileged state such as door angle, handle position and contact forces.",
         "Student policy: an RGB-image and joint-angle policy distilled from the teacher with DAgger. This is the policy intended to run on the robot.",
         "Domain randomization: hinge friction and damping, door mass, printer pose, arm gains, latency, camera pose, lighting and colours.",
-        "Shared limits: joint and finger limits are read from the robot's own control configuration, so simulation and hardware follow the same rules.",
         "Status: evaluated in simulation only; real-robot testing is in progress."
       ]
     },
@@ -531,14 +529,14 @@
       "role": "Simulator, IK Control & ROS 2 Bridge Development",
       "description": "Built a fixed-base MuJoCo simulator of the ROBOTIS AI Worker (FFW-SH5) with two 7-DOF arms and five-finger hands. Both hands follow world-frame pose targets through damped least-squares IK, commanded from a Qt control panel or ROS 2 topics.",
       "details": [
-        "Built a Qt workspace around the official ROBOTIS FFW-SH5 MuJoCo model: a 3D view, left and right hand pose panels, and 63 joint-position controls.",
-        "Implemented bounded damped least-squares IK for both 7-DOF arms with world-frame position (m) and absolute roll-pitch-yaw (rad) targets, plus thumb and grasp presets for the five-finger hands.",
-        "Added a ROS 2 Jazzy bridge (WSL2, Ubuntu 24.04) that exposes per-hand target pose, current pose, thumb and grasp topics, joint targets, /joint_states and /tf.",
-        "Added a table scene with two dynamic cans for contact checks. Physics runs at 500 Hz and control at 100 Hz in simulation time."
+        "Built a Qt control workspace around the official ROBOTIS FFW-SH5 MuJoCo model.",
+        "Implemented damped least-squares IK for both 7-DOF arms with world-frame pose targets, plus thumb and grasp presets for the five-finger hands.",
+        "Added a ROS 2 Jazzy bridge for per-hand pose and grasp commands.",
+        "Added a table scene with two dynamic cans for contact checks."
       ],
       "cv_details": [
         "Built a MuJoCo simulator of the ROBOTIS FFW-SH5 with dual-arm damped least-squares IK and five-finger hand presets.",
-        "Connected it to ROS 2 Jazzy through pose, hand, joint-state and TF interfaces."
+        "Connected it to ROS 2 Jazzy for external pose and grasp commands."
       ],
       "url": "projects/mujoco-ai-worker/index.html",
       "thumbnail": "assets/mujoco-ai-worker/grasp-poster.jpg",
@@ -557,13 +555,6 @@
           "caption": "ROS 2 graph (rqt_graph). The ai_worker_bridge node subscribes to per-hand target pose, thumb and grasp topics and joint targets, and publishes hand poses, /joint_states and /tf."
         }
       ],
-      "results": {
-        "condition": "1 s headless run, 100 control cycles",
-        "position_error_mm": 0.38,
-        "orientation_error_deg": 0.03,
-        "ik_mean_ms": 0.32,
-        "ik_p95_ms": 0.47
-      },
       "videos": [
         {
           "id": "grasp-demo",
