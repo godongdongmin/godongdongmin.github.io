@@ -98,6 +98,8 @@ def build_mujoco_project(site, profile, project):
     for figure in project['figures']:
         src = '../../' + h(figure['url'])
         figures.append(f'<figure class="study-figure"><a href="{src}" target="_blank" rel="noopener" aria-label="{h(figure["alt"])}; open full-size image"><img src="{src}" alt="{h(figure["alt"])}" width="{figure["width"]}" height="{figure["height"]}" loading="lazy" decoding="async"></a><figcaption>{h(figure["caption"])}</figcaption></figure>')
+    v = project['videos'][0]
+    video = f'<figure class="ces-demo" id="{h(v["id"])}"><video class="project-video" controls playsinline preload="metadata" poster="../../{h(v["poster"])}" aria-label="{h(v["title"])}"><source src="../../{h(v["url"])}" type="video/mp4">Your browser does not support embedded video. <a href="../../{h(v["url"])}">Download video</a>.</video><figcaption class="media-caption">{h(v["caption"])}</figcaption></figure>'
     r = project['results']
     rows = ''.join(f'<tr><th scope="row">{label}</th><td>{value}</td></tr>' for label, value in [
         ('Final hand position error (left and right)', f'{r["position_error_mm"]:.2f} mm'),
@@ -112,8 +114,8 @@ def build_mujoco_project(site, profile, project):
 </head><body class="project-page"><a class="skip" href="#main">Skip to content</a>{site_navigation('home','../../index.html','../../research/index.html')}
 <main class="project-main k1-main" id="main"><p class="project-back"><a href="../../index.html#projects">Selected Projects</a></p>
 <header class="project-header"><p class="eyebrow">SELECTED PROJECT · {h(project['dates'])}</p><h1>{h(project['title'])}</h1><p class="project-authors">{h(project['role'])}</p><p>MuJoCo · Qt · ROS 2 Jazzy · Simulation study</p></header>
-<section class="section" id="overview"><h2>Overview</h2><p>{h(project['description'])}</p><h3>My contributions</h3><ul class="ces-contributions">{contributions}</ul>{figures[0]}</section>
-<section class="section" id="ros2"><h2>ROS 2 interface</h2><p>The ROS 2 bridge runs the same simulator under WSL2 and lets external nodes command each hand and read back joint states and transforms. It is developed on the <a href="{h(project['ros2_branch'])}">feature/ros2-integration</a> branch.</p>{figures[1]}</section>
+<section class="section" id="overview"><h2>Overview</h2><p>{h(project['description'])}</p><h3>My contributions</h3><ul class="ces-contributions">{contributions}</ul>{video}</section>
+<section class="section" id="ros2"><h2>ROS 2 interface</h2><p>The ROS 2 bridge runs the same simulator under WSL2 and lets external nodes command each hand and read back joint states and transforms. It is developed on the <a href="{h(project['ros2_branch'])}">feature/ros2-integration</a> branch.</p>{figures[0]}</section>
 <section class="section" id="results"><h2>IK tracking check</h2><table class="results-table"><caption>{h(r['condition'])}, both arms in IK mode.</caption><thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead><tbody>{rows}</tbody></table><p class="section-note">These values describe the simulated model under the stated condition. Automatic grasping and lifting, collision-avoiding motion planning, and real-robot control are not implemented. The IK command rate limit is not a measured joint speed or torque limit of the physical robot.</p></section>
 <section class="section" id="references"><h2>Code and model</h2><p><a href="{h(project['repository'])}">Project repository</a>. The robot model is the official <a href="https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie">ROBOTIS MuJoCo Menagerie</a> FFW-SH5 model (Apache-2.0). The model files are unmodified; the simulator only excludes a few palm–finger mounting collision pairs at runtime.</p></section>
 </main><footer class="footer"><a href="../../index.html#projects">Selected Projects</a><span>{h(profile['name'])} · {h(profile['updated'])}</span></footer></body></html>'''

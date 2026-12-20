@@ -457,21 +457,14 @@
         "Connected it to ROS 2 Jazzy through pose, hand, joint-state and TF interfaces."
       ],
       "url": "projects/mujoco-ai-worker/index.html",
-      "thumbnail": "assets/mujoco-ai-worker/workspace.png",
-      "thumbnail_width": 1540,
-      "thumbnail_height": 960,
-      "photo_alt": "Qt workspace with the AI Worker robot at a table, left and right hand pose panels, and hand grasp controls",
-      "link_label": "Project details & figures",
+      "thumbnail": "assets/mujoco-ai-worker/grasp-poster.jpg",
+      "thumbnail_width": 1920,
+      "thumbnail_height": 1012,
+      "photo_alt": "AI Worker robot in the MuJoCo Qt workspace holding a can lifted from the table with its right hand",
+      "link_label": "Project details, video & figures",
       "repository": "https://github.com/godongdongmin/mujoco_AI_Worker_grasp_pepsi",
       "ros2_branch": "https://github.com/godongdongmin/mujoco_AI_Worker_grasp_pepsi/tree/feature/ros2-integration",
       "figures": [
-        {
-          "url": "assets/mujoco-ai-worker/workspace.png",
-          "width": 1540,
-          "height": 960,
-          "alt": "Qt workspace with the 3D view, left and right hand pose panels, and hand grasp controls",
-          "caption": "Integrated Qt workspace. Each hand takes a world-frame position and roll-pitch-yaw target; the panel reports the resulting tracking error."
-        },
         {
           "url": "assets/mujoco-ai-worker/ros2-graph.png",
           "width": 1100,
@@ -487,7 +480,16 @@
         "ik_mean_ms": 0.32,
         "ik_p95_ms": 0.47
       },
-      "videos": []
+      "videos": [
+        {
+          "id": "grasp-demo",
+          "title": "Manual grasp and lift in the Qt workspace",
+          "url": "files/mujoco-ai-worker-grasp.mp4",
+          "poster": "assets/mujoco-ai-worker/grasp-poster.jpg",
+          "portrait": false,
+          "caption": "64 s · Manual operation: the right hand's world-frame pose target and the thumb and grasp presets are set in the Qt panel to grasp a can and lift it from the table. Simulation only."
+        }
+      ]
     },
     {
       "id": "ces-2025",
