@@ -128,7 +128,9 @@ def build_printer_arm_project(site, profile, project):
     dest = site/project['url']
     dest.parent.mkdir(parents=True, exist_ok=True)
     contributions = ''.join(f'<li>{h(detail)}</li>' for detail in project['details'])
-    figures = [f'<figure class="study-figure"><img src="../../{h(f["url"])}" alt="{h(f["alt"])}" width="{f["width"]}" height="{f["height"]}" loading="lazy" decoding="async"><figcaption>{h(f["caption"])}</figcaption></figure>' for f in project['figures']]
+    figures = {f['id']: f'<figure class="study-figure" id="{h(f["id"])}"><a href="../../{h(f["url"])}" target="_blank" rel="noopener" aria-label="{h(f["alt"])}; open full-size image"><img src="../../{h(f["url"])}" alt="{h(f["alt"])}" width="{f["width"]}" height="{f["height"]}" loading="lazy" decoding="async"></a><figcaption>{h(f["caption"])}</figcaption></figure>' for f in project['figures']}
+    teleop = ''.join(f'<li>{h(point)}</li>' for point in project['teleop_points'])
+    sim2real = ''.join(f'<li>{h(point)}</li>' for point in project['sim2real_points'])
     videos = ''.join(f'<figure class="ces-demo" id="{h(v["id"])}"><video class="project-video" controls playsinline preload="metadata" poster="../../{h(v["poster"])}" aria-label="{h(v["title"])}"><source src="../../{h(v["url"])}" type="video/mp4">Your browser does not support embedded video. <a href="../../{h(v["url"])}">Download video</a>.</video><figcaption class="media-caption">{h(v["caption"])}</figcaption></figure>' for v in project['videos'])
     page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -138,8 +140,11 @@ def build_printer_arm_project(site, profile, project):
 </head><body class="project-page"><a class="skip" href="#main">Skip to content</a>{site_navigation('home','../../index.html','../../research/index.html')}
 <main class="project-main k1-main" id="main"><p class="project-back"><a href="../../index.html#projects">Selected Projects</a></p>
 <header class="project-header"><p class="eyebrow">SELECTED PROJECT · ONGOING</p><h1>{h(project['title'])}</h1><p class="project-authors">{h(project['role'])}</p><p>Isaac Sim / Isaac Lab · ROS 2 · MoveIt 2 · Hardware in progress</p></header>
-<section class="section" id="overview"><h2>Overview</h2><p>{h(project['description'])}</p>{figures[0]}<h3>Work so far</h3><ul class="ces-contributions">{contributions}</ul></section>
-<section class="section" id="demonstration"><h2>Demonstration</h2>{videos}<p class="section-note">This project is ongoing. Further videos and results will be added after they are verified on the real robot.</p></section>
+<section class="section" id="overview"><h2>Overview</h2><p>{h(project['description'])}</p>{figures['system']}
+<h3 id="vr-teleoperation">VR teleoperation pipeline</h3><p>A Meta Quest 3 runs a WebXR app in the headset browser and connects to the Raspberry Pi 5 on the robot through a TLS-encrypted relay, so the arm can be operated from any network without a PC in the loop.</p>{figures['pipeline']}<ul class="ces-contributions">{teleop}</ul>
+<h3 id="sim-to-real">Sim-to-real learning</h3><p>Before removing a part, the robot must open the printer door. This skill is learned in Isaac Sim / Isaac Lab with a teacher–student scheme, using a simulated camera matched to the real one.</p>{figures['sim-real']}<ul class="ces-contributions">{sim2real}</ul>
+<h3>Work so far</h3><ul class="ces-contributions">{contributions}</ul></section>
+<section class="section" id="demonstration"><h2>Demonstration</h2>{videos}<p class="section-note">This project is ongoing. A simulation video of the door-opening policy will be added next; real-robot results will follow after testing.</p></section>
 </main><footer class="footer"><a href="../../index.html#projects">Selected Projects</a><span>{h(profile['name'])} · {h(profile['updated'])}</span></footer></body></html>'''
     dest.write_text(page, encoding='utf-8')
 

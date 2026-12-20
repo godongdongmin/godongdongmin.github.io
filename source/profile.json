@@ -139,18 +139,35 @@
         "Training an RGB door-opening policy in Isaac Lab (PPO teacher to DAgger student); real-robot testing in progress."
       ],
       "url": "projects/printer-arm/index.html",
-      "thumbnail": "assets/printer-arm/photo-placeholder.svg",
+      "thumbnail": "assets/printer-arm/system-photo.jpg",
       "thumbnail_width": 1600,
-      "thumbnail_height": 900,
-      "photo_alt": "Placeholder: photos of the 3D printer part removal robot arm will be added",
+      "thumbnail_height": 1200,
+      "photo_alt": "Workspace with an RGB camera, a self-built 5-DOF robot arm with an Amazing Hand, and a Bambu Lab H2D 3D printer",
       "link_label": "Project details & video (in progress)",
       "figures": [
         {
-          "url": "assets/printer-arm/photo-placeholder.svg",
+          "id": "system",
+          "url": "assets/printer-arm/system-photo.jpg",
           "width": 1600,
-          "height": 900,
-          "alt": "Placeholder for a photo of the robot arm and 3D printer workspace",
-          "caption": "Photo of the robot arm and printer workspace will be added."
+          "height": 1200,
+          "alt": "Labelled workspace photo: RGB camera on the left, Bambu Lab H2D printer at the back, the 5-DOF arm with Amazing Hand in front of it, and a Raspberry Pi 5 on the base plate",
+          "caption": "Workspace. A fixed RGB camera (left) views the self-built 5-DOF arm with an Amazing Hand and the Bambu Lab H2D printer behind it. A Raspberry Pi 5 on the base plate runs the robot software."
+        },
+        {
+          "id": "pipeline",
+          "url": "assets/printer-arm/vr-pipeline.svg",
+          "width": 1200,
+          "height": 700,
+          "alt": "Diagram: Meta Quest 3 connects through a TLS relay to a Raspberry Pi 5, which drives a Teensy and five AK60-6 actuators over CAN, the Amazing Hand over a serial bus, and receives video from a USB webcam and the printer camera",
+          "caption": "VR teleoperation pipeline. Blue arrows carry operator input; grey arrows carry robot state, video and device links. The headset reaches the Pi through a TLS relay, so no PC is needed during operation."
+        },
+        {
+          "id": "sim-real",
+          "url": "assets/printer-arm/sim-vs-real.jpg",
+          "width": 1920,
+          "height": 1080,
+          "alt": "Four panels: real camera frame and simulated frame at the rest pose, and simulated training start pose with the printer door closed and opened to 80 degrees",
+          "caption": "Simulation matched to the real camera. Top: real and simulated frames from the fitted camera at the rest pose. Bottom: the training start pose with the door closed and opened to 80°."
         }
       ],
       "videos": [
@@ -162,6 +179,21 @@
           "portrait": false,
           "caption": "70 sec · Mixed-reality view from a Meta Quest headset: robot start-up, initial positioning, then IK teleoperation of the arm with the Quest controller. The on-screen label shows the current stage. Ongoing test."
         }
+      ],
+      "teleop_points": [
+        "Input: the Quest app streams the right-controller pose and button states to the Pi over a WebSocket. Controller height and rotation set the end-effector target, the thumbstick moves it across the table plane, and a clutch button lets the operator reposition the controller.",
+        "Planning on the Pi: a constrained IK solver computes joint targets within joint-limit and velocity bounds, and MoveIt 2 / FCL checks every candidate for collisions with the robot itself and the surrounding fixtures before it is applied.",
+        "Execution: ROS 2 nodes on the Pi send joint targets over USB to a Teensy, which drives the five AK60-6 actuators over CAN with joint limits and gravity-compensation feedforward. The grip button closes the Amazing Hand through its servo bus.",
+        "Feedback: robot state and a 3D preview of the arm stream back to the headset, and MediaMTX forwards the webcam and the printer's built-in camera as WebRTC video panels in mixed reality.",
+        "Access: the robot is read-only by default; one authenticated session must explicitly take control before any command is accepted."
+      ],
+      "sim2real_points": [
+        "Digital twin: the printer with its hinged door, the arm and a reduced hand model are rebuilt from CAD, and the simulated camera is fitted to frames from the real camera so both views line up.",
+        "Teacher policy: PPO with privileged state such as door angle, handle position and contact forces.",
+        "Student policy: an RGB-image and joint-angle policy distilled from the teacher with DAgger. This is the policy intended to run on the robot.",
+        "Domain randomization: hinge friction and damping, door mass, printer pose, arm gains, latency, camera pose, lighting and colours.",
+        "Shared limits: joint and finger limits are read from the robot's own control configuration, so simulation and hardware follow the same rules.",
+        "Status: evaluated in simulation only; real-robot testing is in progress."
       ]
     },
     {
