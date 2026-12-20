@@ -36,6 +36,8 @@ def build_selected_project(site, profile, project):
         return build_k1_project(site, profile, project)
     if project['id'] == 'mujoco-ai-worker':
         return build_mujoco_project(site, profile, project)
+    if project['id'] == 'printer-arm':
+        return build_printer_arm_project(site, profile, project)
     dest = site/project['url']
     dest.parent.mkdir(parents=True, exist_ok=True)
     contributions = ''.join(f'<li>{h(detail)}</li>' for detail in project['details'])
@@ -118,6 +120,25 @@ def build_mujoco_project(site, profile, project):
 <section class="section" id="ros2"><h2>ROS 2 interface</h2><p>The ROS 2 bridge runs the same simulator under WSL2 and lets external nodes command each hand and read back joint states and transforms. It is developed on the <a href="{h(project['ros2_branch'])}">feature/ros2-integration</a> branch.</p>{figures[0]}</section>
 <section class="section" id="results"><h2>IK tracking check</h2><table class="results-table"><caption>{h(r['condition'])}, both arms in IK mode.</caption><thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead><tbody>{rows}</tbody></table><p class="section-note">These values describe the simulated model under the stated condition. Automatic grasping and lifting, collision-avoiding motion planning, and real-robot control are not implemented. The IK command rate limit is not a measured joint speed or torque limit of the physical robot.</p></section>
 <section class="section" id="references"><h2>Code and model</h2><p><a href="{h(project['repository'])}">Project repository</a>. The robot model is the official <a href="https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie">ROBOTIS MuJoCo Menagerie</a> FFW-SH5 model (Apache-2.0). The model files are unmodified; the simulator only excludes a few palm–finger mounting collision pairs at runtime.</p></section>
+</main><footer class="footer"><a href="../../index.html#projects">Selected Projects</a><span>{h(profile['name'])} · {h(profile['updated'])}</span></footer></body></html>'''
+    dest.write_text(page, encoding='utf-8')
+
+
+def build_printer_arm_project(site, profile, project):
+    dest = site/project['url']
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    contributions = ''.join(f'<li>{h(detail)}</li>' for detail in project['details'])
+    figures = [f'<figure class="study-figure"><img src="../../{h(f["url"])}" alt="{h(f["alt"])}" width="{f["width"]}" height="{f["height"]}" loading="lazy" decoding="async"><figcaption>{h(f["caption"])}</figcaption></figure>' for f in project['figures']]
+    page = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{h(project['title'])} | {h(profile['name'])}</title><meta name="description" content="{h(project['description'])}">
+<link rel="stylesheet" href="{stylesheet_href(site, '../../')}"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="canonical" href="{h(profile['website']+project['url'])}">
+<meta property="og:title" content="{h(project['title'])}"><meta property="og:description" content="{h(project['description'])}"><meta property="og:type" content="website">
+</head><body class="project-page"><a class="skip" href="#main">Skip to content</a>{site_navigation('home','../../index.html','../../research/index.html')}
+<main class="project-main k1-main" id="main"><p class="project-back"><a href="../../index.html#projects">Selected Projects</a></p>
+<header class="project-header"><p class="eyebrow">SELECTED PROJECT · ONGOING</p><h1>{h(project['title'])}</h1><p class="project-authors">{h(project['role'])}</p><p>Isaac Sim / Isaac Lab · ROS 2 · MoveIt 2 · Hardware in progress</p></header>
+<section class="section" id="overview"><h2>Overview</h2><p>{h(project['description'])}</p>{figures[0]}<h3>Work so far</h3><ul class="ces-contributions">{contributions}</ul></section>
+<section class="section" id="demonstration"><h2>Demonstration</h2>{figures[1]}<p class="section-note">This project is ongoing. Photos, videos and results will be added after they are verified on the real robot.</p></section>
 </main><footer class="footer"><a href="../../index.html#projects">Selected Projects</a><span>{h(profile['name'])} · {h(profile['updated'])}</span></footer></body></html>'''
     dest.write_text(page, encoding='utf-8')
 

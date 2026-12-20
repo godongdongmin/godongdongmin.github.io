@@ -117,6 +117,46 @@
   ],
   "projects": [
     {
+      "id": "printer-arm",
+      "title": "3D Printer Part Removal Robot Arm: IK Control & Reinforcement Learning (Ongoing)",
+      "dates": "2026 – Present",
+      "role": "Robot Arm Hardware, Teleoperation & Sim-to-Real RL",
+      "description": "Developing a self-built 5-DOF robot arm with a multi-finger hand to remove finished parts from a 3D printer. The project combines IK-based control and VR teleoperation with reinforcement-learning policies trained in Isaac Sim / Isaac Lab.",
+      "details": [
+        "Built a 5-DOF arm with AK60-6 actuators, controlled through a Raspberry Pi running ROS 2, a Teensy microcontroller and a CAN bus.",
+        "Implemented IK control with Meta Quest teleoperation and MoveIt 2 / FCL collision checking.",
+        "Applied CAD-based gravity-compensation feedforward to joints J2–J4.",
+        "Training a printer-door-opening policy in Isaac Sim / Isaac Lab by distilling a state-based PPO teacher into an RGB-image policy (DAgger). Real-robot testing is in progress."
+      ],
+      "cv_details": [
+        "Developing a self-built 5-DOF arm with a multi-finger hand for 3D printer part removal: IK control, Quest teleoperation and MoveIt 2 collision checking.",
+        "Training an RGB door-opening policy in Isaac Lab (PPO teacher to DAgger student); real-robot testing in progress."
+      ],
+      "url": "projects/printer-arm/index.html",
+      "thumbnail": "assets/printer-arm/photo-placeholder.svg",
+      "thumbnail_width": 1600,
+      "thumbnail_height": 900,
+      "photo_alt": "Placeholder: photos of the 3D printer part removal robot arm will be added",
+      "link_label": "Project details (in progress)",
+      "figures": [
+        {
+          "url": "assets/printer-arm/photo-placeholder.svg",
+          "width": 1600,
+          "height": 900,
+          "alt": "Placeholder for a photo of the robot arm and 3D printer workspace",
+          "caption": "Photo of the robot arm and printer workspace will be added."
+        },
+        {
+          "url": "assets/printer-arm/video-placeholder.svg",
+          "width": 1600,
+          "height": 900,
+          "alt": "Placeholder for a demonstration video",
+          "caption": "Demonstration video will be added."
+        }
+      ],
+      "videos": []
+    },
+    {
       "id": "ai-sapiens-k1",
       "title": "AI Sapiens K1: Humanoid Locomotion Learning",
       "dates": "2026",
@@ -548,5 +588,5 @@
   ],
   "skills": [],
   "languages": [],
-  "updated": "November 2026"
+  "updated": "December 2026"
 }
