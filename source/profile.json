@@ -441,6 +441,55 @@
       }
     },
     {
+      "id": "mujoco-ai-worker",
+      "title": "MuJoCo AI Worker: Dual-Arm Dexterous IK Simulator with ROS 2",
+      "dates": "2026",
+      "role": "Simulator, IK Control & ROS 2 Bridge Development",
+      "description": "Built a fixed-base MuJoCo simulator of the ROBOTIS AI Worker (FFW-SH5) with two 7-DOF arms and five-finger hands. Both hands follow world-frame pose targets through damped least-squares IK, commanded from a Qt control panel or ROS 2 topics.",
+      "details": [
+        "Built a Qt workspace around the official ROBOTIS FFW-SH5 MuJoCo model: a 3D view, left and right hand pose panels, and 63 joint-position controls.",
+        "Implemented bounded damped least-squares IK for both 7-DOF arms with world-frame position (m) and absolute roll-pitch-yaw (rad) targets, plus thumb and grasp presets for the five-finger hands.",
+        "Added a ROS 2 Jazzy bridge (WSL2, Ubuntu 24.04) that exposes per-hand target pose, current pose, thumb and grasp topics, joint targets, /joint_states and /tf.",
+        "Added a table scene with two dynamic cans for contact checks. Physics runs at 500 Hz and control at 100 Hz in simulation time."
+      ],
+      "cv_details": [
+        "Built a MuJoCo simulator of the ROBOTIS FFW-SH5 with dual-arm damped least-squares IK and five-finger hand presets.",
+        "Connected it to ROS 2 Jazzy through pose, hand, joint-state and TF interfaces."
+      ],
+      "url": "projects/mujoco-ai-worker/index.html",
+      "thumbnail": "assets/mujoco-ai-worker/workspace.png",
+      "thumbnail_width": 1540,
+      "thumbnail_height": 960,
+      "photo_alt": "Qt workspace with the AI Worker robot at a table, left and right hand pose panels, and hand grasp controls",
+      "link_label": "Project details & figures",
+      "repository": "https://github.com/godongdongmin/mujoco_AI_Worker_grasp_pepsi",
+      "ros2_branch": "https://github.com/godongdongmin/mujoco_AI_Worker_grasp_pepsi/tree/feature/ros2-integration",
+      "figures": [
+        {
+          "url": "assets/mujoco-ai-worker/workspace.png",
+          "width": 1540,
+          "height": 960,
+          "alt": "Qt workspace with the 3D view, left and right hand pose panels, and hand grasp controls",
+          "caption": "Integrated Qt workspace. Each hand takes a world-frame position and roll-pitch-yaw target; the panel reports the resulting tracking error."
+        },
+        {
+          "url": "assets/mujoco-ai-worker/ros2-graph.png",
+          "width": 1100,
+          "height": 750,
+          "alt": "ROS 2 node graph with ai_worker_bridge connected to left and right hand topics, joint targets, joint_states and tf",
+          "caption": "ROS 2 graph (rqt_graph). The ai_worker_bridge node subscribes to per-hand target pose, thumb and grasp topics and joint targets, and publishes hand poses, /joint_states and /tf."
+        }
+      ],
+      "results": {
+        "condition": "1 s headless run, 100 control cycles",
+        "position_error_mm": 0.38,
+        "orientation_error_deg": 0.03,
+        "ik_mean_ms": 0.32,
+        "ik_p95_ms": 0.47
+      },
+      "videos": []
+    },
+    {
       "id": "ces-2025",
       "title": "H-MEDI Wearable Robot at CES 2025",
       "dates": "2025",

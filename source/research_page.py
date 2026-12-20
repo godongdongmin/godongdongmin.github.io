@@ -34,6 +34,8 @@ def site_navigation(active, home_url, research_url):
 def build_selected_project(site, profile, project):
     if project['id'] == 'ai-sapiens-k1':
         return build_k1_project(site, profile, project)
+    if project['id'] == 'mujoco-ai-worker':
+        return build_mujoco_project(site, profile, project)
     dest = site/project['url']
     dest.parent.mkdir(parents=True, exist_ok=True)
     contributions = ''.join(f'<li>{h(detail)}</li>' for detail in project['details'])
@@ -84,6 +86,36 @@ def build_k1_project(site, profile, project):
 <section class="section" id="results"><h2>Held-out test results</h2><p>FastSAC reduced mean planar velocity tracking RMSE by <strong>20.5%</strong> relative to PPO over the same training-time comparison interval.</p><table class="results-table"><caption>Mean ± sample standard deviation across five training seeds. Lower RMSE is better.</caption><thead><tr><th scope="col">Metric</th><th scope="col">PPO</th><th scope="col">FastSAC</th></tr></thead><tbody>{rows}</tbody></table><p><a href="../../files/k1-score-selected-test.json">Selected checkpoints and per-seed test results</a></p><div class="figure-pair k1-figures">{''.join(figures[2:])}</div><p class="section-note">Tracking RMSE excludes the first two seconds and uses observations until episode termination. 5 PPO and 1 FastSAC episodes ended before the tracking window and were excluded from RMSE. These measurements describe the tested simulation conditions, not general hardware performance.</p></section>
 <section class="section" id="demonstrations"><h2>Training progress at 15, 70 and 120 min</h2><div class="k1-videos">{videos}</div></section>
 <section class="section" id="references"><h2>Project foundations</h2><p><a href="https://github.com/ROBOTIS-GIT/cyclo_lab">ROBOTIS Cyclo Lab</a> provided the K1 simulation task and PPO baseline. The off-policy adaptation was informed by <a href="https://arxiv.org/abs/2512.01996">Learning Sim-to-Real Humanoid Locomotion in 15 Minutes</a> (FastSAC). This project applies the method to K1 under the conditions described above.</p></section>
+</main><footer class="footer"><a href="../../index.html#projects">Selected Projects</a><span>{h(profile['name'])} · {h(profile['updated'])}</span></footer></body></html>'''
+    dest.write_text(page, encoding='utf-8')
+
+
+def build_mujoco_project(site, profile, project):
+    dest = site/project['url']
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    contributions = ''.join(f'<li>{h(detail)}</li>' for detail in project['details'])
+    figures = []
+    for figure in project['figures']:
+        src = '../../' + h(figure['url'])
+        figures.append(f'<figure class="study-figure"><a href="{src}" target="_blank" rel="noopener" aria-label="{h(figure["alt"])}; open full-size image"><img src="{src}" alt="{h(figure["alt"])}" width="{figure["width"]}" height="{figure["height"]}" loading="lazy" decoding="async"></a><figcaption>{h(figure["caption"])}</figcaption></figure>')
+    r = project['results']
+    rows = ''.join(f'<tr><th scope="row">{label}</th><td>{value}</td></tr>' for label, value in [
+        ('Final hand position error (left and right)', f'{r["position_error_mm"]:.2f} mm'),
+        ('Final hand orientation error (left and right)', f'{r["orientation_error_deg"]:.2f}°'),
+        ('IK computation time per cycle', f'{r["ik_mean_ms"]:.2f} ms mean · {r["ik_p95_ms"]:.2f} ms p95'),
+    ])
+    page = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{h(project['title'])} | {h(profile['name'])}</title><meta name="description" content="{h(project['description'])}">
+<link rel="stylesheet" href="{stylesheet_href(site, '../../')}"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="canonical" href="{h(profile['website']+project['url'])}">
+<meta property="og:title" content="{h(project['title'])}"><meta property="og:description" content="{h(project['description'])}"><meta property="og:image" content="{h(profile['website']+project['thumbnail'])}"><meta property="og:type" content="website">
+</head><body class="project-page"><a class="skip" href="#main">Skip to content</a>{site_navigation('home','../../index.html','../../research/index.html')}
+<main class="project-main k1-main" id="main"><p class="project-back"><a href="../../index.html#projects">Selected Projects</a></p>
+<header class="project-header"><p class="eyebrow">SELECTED PROJECT · {h(project['dates'])}</p><h1>{h(project['title'])}</h1><p class="project-authors">{h(project['role'])}</p><p>MuJoCo · Qt · ROS 2 Jazzy · Simulation study</p></header>
+<section class="section" id="overview"><h2>Overview</h2><p>{h(project['description'])}</p><h3>My contributions</h3><ul class="ces-contributions">{contributions}</ul>{figures[0]}</section>
+<section class="section" id="ros2"><h2>ROS 2 interface</h2><p>The ROS 2 bridge runs the same simulator under WSL2 and lets external nodes command each hand and read back joint states and transforms. It is developed on the <a href="{h(project['ros2_branch'])}">feature/ros2-integration</a> branch.</p>{figures[1]}</section>
+<section class="section" id="results"><h2>IK tracking check</h2><table class="results-table"><caption>{h(r['condition'])}, both arms in IK mode.</caption><thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead><tbody>{rows}</tbody></table><p class="section-note">These values describe the simulated model under the stated condition. Automatic grasping and lifting, collision-avoiding motion planning, and real-robot control are not implemented. The IK command rate limit is not a measured joint speed or torque limit of the physical robot.</p></section>
+<section class="section" id="references"><h2>Code and model</h2><p><a href="{h(project['repository'])}">Project repository</a>. The robot model is the official <a href="https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie">ROBOTIS MuJoCo Menagerie</a> FFW-SH5 model (Apache-2.0). The model files are unmodified; the simulator only excludes a few palm–finger mounting collision pairs at runtime.</p></section>
 </main><footer class="footer"><a href="../../index.html#projects">Selected Projects</a><span>{h(profile['name'])} · {h(profile['updated'])}</span></footer></body></html>'''
     dest.write_text(page, encoding='utf-8')
 
