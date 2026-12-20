@@ -144,7 +144,7 @@ def build_printer_arm_project(site, profile, project):
 <h3 id="vr-teleoperation">VR teleoperation pipeline</h3><p>A Meta Quest 3 runs a WebXR app in the headset browser and connects to the Raspberry Pi 5 on the robot through a TLS-encrypted relay, so the arm can be operated from any network without a PC in the loop.</p>{figures['pipeline']}<ul class="ces-contributions">{teleop}</ul>
 <h3 id="sim-to-real">Sim-to-real learning</h3><p>Before removing a part, the robot must open the printer door. This skill is learned in Isaac Sim / Isaac Lab with a teacher–student scheme, using a simulated camera matched to the real one.</p>{figures['sim-real']}<ul class="ces-contributions">{sim2real}</ul>
 <h3>Work so far</h3><ul class="ces-contributions">{contributions}</ul></section>
-<section class="section" id="demonstration"><h2>Demonstration</h2>{videos}<p class="section-note">This project is ongoing. A simulation video of the door-opening policy will be added next; real-robot results will follow after testing.</p></section>
+<section class="section" id="demonstration"><h2>Demonstration</h2>{videos}<p class="section-note">This project is ongoing. Real-robot results will be added after testing.</p></section>
 </main><footer class="footer"><a href="../../index.html#projects">Selected Projects</a><span>{h(profile['name'])} · {h(profile['updated'])}</span></footer></body></html>'''
     dest.write_text(page, encoding='utf-8')
 
