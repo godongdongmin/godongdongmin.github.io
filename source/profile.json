@@ -107,6 +107,7 @@
       "description": "Human–exosuit co-adaptation with a shared assisted-muscle objective, evaluated through simulated muscle responses and surface EMG from seven participants across three walking environments.",
       "video_url": "files/myomimetic-exosuit-video.mp4",
       "teaser_video": "files/myomimetic-sim-to-real.mp4",
+      "home_video": "files/myomimetic-sim-to-real-teaser.mp4",
       "teaser_poster": "assets/myomimetic-sim-to-real-poster.jpg",
       "teaser_caption": "14 sec · Simulation, hardware experiments and framework overview across level walking, incline walking and stair ascent."
     },
@@ -161,6 +162,8 @@
     },
     {
       "id": "ai-sapiens-k1",
+      "home_video": "files/k1-teaser.mp4",
+      "home_poster": "assets/k1-teaser-poster.jpg",
       "title": "AI Sapiens K1: Humanoid Locomotion Learning",
       "dates": "2026",
       "role": "PPO Baseline & Off-Policy FastSAC Adaptation",
@@ -485,6 +488,8 @@
     },
     {
       "id": "mujoco-ai-worker",
+      "home_video": "files/mujoco-ai-worker-teaser.mp4",
+      "home_poster": "assets/mujoco-ai-worker-teaser-poster.jpg",
       "title": "MuJoCo AI Worker: Dual-Arm Dexterous IK Simulator with ROS 2",
       "dates": "2026",
       "role": "Simulator, IK Control & ROS 2 Bridge Development",
@@ -536,6 +541,8 @@
     },
     {
       "id": "ces-2025",
+      "home_video": "files/ces-2025-teaser.mp4",
+      "home_poster": "assets/ces-2025-teaser-poster.jpg",
       "title": "H-MEDI Wearable Robot at CES 2025",
       "dates": "2025",
       "role": "High-Level Control Algorithm Development & Live Demonstration",

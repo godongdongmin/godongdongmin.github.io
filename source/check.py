@@ -28,7 +28,8 @@ class Links(HTMLParser):
                 self.paths.append(value)
 
 teasers = sum(1 for m in profile['manuscripts'] if m.get('teaser_video'))
-pages = {'index.html': teasers, 'research/index.html': 1, 'research/myomimetic-exosuit/index.html': 1 + teasers}
+home_videos = sum(1 for x in profile['manuscripts'] + profile['projects'] if x.get('home_video'))
+pages = {'index.html': home_videos, 'research/index.html': 1, 'research/myomimetic-exosuit/index.html': 1 + teasers}
 pages.update({p['url']: len(p['videos']) for p in profile['projects']})
 for relative, video_count in pages.items():
     page = ROOT/relative
@@ -40,8 +41,8 @@ for relative, video_count in pages.items():
     assert 'class="brand"' not in text, f'Duplicate name in navigation: {relative}'
     if relative == 'index.html':
         for m in profile['manuscripts']:
-            if m.get('teaser_video'):
-                assert f'src="{m["teaser_video"]}"' in text and 'autoplay muted loop playsinline' in text
+            if m.get('home_video'):
+                assert f'src="{m["home_video"]}"' in text and 'autoplay muted loop playsinline' in text
         prose = text.replace('<br class="sentence-break">', ' ').replace('<strong>', '').replace('</strong>', '')
         assert html.escape(profile['homepage_interest_statement'],quote=True) in prose
         assert html.escape(profile['homepage_goal_statement'],quote=True) in text

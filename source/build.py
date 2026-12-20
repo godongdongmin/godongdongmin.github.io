@@ -67,17 +67,19 @@ for pub in P['publications']:
     links = ''.join(f'<a href="{h(url)}">{h(label)}</a>' for label,url in pub.get('links',{}).items())
     authors = h(pub['authors']).replace(h(P['name']), '<strong>'+h(P['name'])+'</strong>')
     publications += f'<article class="entry"><h3 class="publication-title">[{h(pub["label"])}] {title}</h3><p>{authors}</p><p class="detail">{h(pub["venue"])} · {h(pub["citation_details"])}</p><div class="publication-links">{links}</div></article>'
-projects = ''.join(f'<article class="entry selected-project"><a class="selected-project-photo" href="{h(p["url"])}"><img src="{h(p["thumbnail"])}" alt="{h(p["photo_alt"])}" width="{p.get("thumbnail_width", 1080)}" height="{p.get("thumbnail_height", 1472)}" loading="lazy"></a><div><h3><a href="{h(p["url"])}">{h(p["title"])}</a></h3><p class="project-role">{h(p["role"])}</p><p>{h(p["description"])}</p><p class="selected-project-link"><a href="{h(p["url"])}">{h(p.get("link_label", "Project details, photos & videos"))} <span aria-hidden="true">→</span></a></p></div></article>' for p in P['projects'])
+def project_thumb(p):
+    if p.get('home_video'):
+        return f'<video autoplay muted loop playsinline preload="metadata" poster="{h(p["home_poster"])}" aria-label="{h(p["photo_alt"])}"><source src="{h(p["home_video"])}" type="video/mp4"></video>'
+    return f'<img src="{h(p["thumbnail"])}" alt="{h(p["photo_alt"])}" width="{p.get("thumbnail_width", 1080)}" height="{p.get("thumbnail_height", 1472)}" loading="lazy">'
+projects = ''.join(f'<article class="entry selected-project"><a class="selected-project-photo" href="{h(p["url"])}">{project_thumb(p)}</a><div><h3><a href="{h(p["url"])}">{h(p["title"])}</a></h3><p class="project-role">{h(p["role"])}</p><p>{h(p["description"])}</p><p class="selected-project-link"><a href="{h(p["url"])}">{h(p.get("link_label", "Project details, photos & videos"))} <span aria-hidden="true">→</span></a></p></div></article>' for p in P['projects'])
 manuscripts = ''
 for m in P.get('manuscripts',[]):
     authors = h(m.get('authors','')).replace(h(P['name']),'<strong>'+h(P['name'])+'</strong>')
     title = f'<a href="{h(m["url"])}">{h(m["title"])}</a>' if m.get('url') else h(m['title'])
     video = '<div class="publication-links"><a href="research/index.html#myomimetic-video">Video</a></div>' if m.get('video_url') else ''
     manuscript_id = 'manuscripts' if not manuscripts else 'manuscript-' + m['label'].lower().replace('.', '-')
-    if m.get('teaser_video'):
-        thumb = f'<a class="research-thumb" href="{h(m.get("url", m["teaser_video"]))}" aria-label="{h(m["title"])}: study details"><video autoplay muted loop playsinline preload="metadata" poster="{h(m["teaser_poster"])}" aria-hidden="true"><source src="{h(m["teaser_video"])}" type="video/mp4"></video></a>'
-        manuscripts += f'<article class="entry research-entry" id="{h(manuscript_id)}">{thumb}<div><h3 class="publication-title">[{h(m["label"])}] {title}</h3><p class="authors">{authors}</p><p class="detail">{h(m.get("relation",""))} <em>{h(m["status"])}</em></p></div></article>'
-        continue
+    if m.get('home_video'):
+        video = f'<a class="publication-video" href="{h(m.get("url", m["home_video"]))}" aria-label="{h(m["title"])}: study details"><video autoplay muted loop playsinline preload="metadata" poster="{h(m["teaser_poster"])}" aria-hidden="true"><source src="{h(m["home_video"])}" type="video/mp4"></video></a>'
     manuscripts += f'<article class="entry" id="{h(manuscript_id)}"><h3 class="publication-title">[{h(m["label"])}] {title}</h3><p class="authors">{authors}</p><p class="detail">{h(m.get("relation",""))} <em>{h(m["status"])}</em></p>{video}</article>'
 cv_filename = 'Dongmin_Go_CV.pdf'
 email_link = f'<a href="mailto:{h(P["email"])}">{icon("email")}{h(P["email"])}</a>' if P['email'] else ''
@@ -121,9 +123,10 @@ def package_site():
                     'research/myomimetic-exosuit/index.html', 'research/index.html']
     deploy_files += [f'assets/myomimetic-exosuit/{name}.png' for name in RESEARCH_FIGURES]
     for m in P.get('manuscripts', []):
-        deploy_files += [m[key] for key in ('teaser_video', 'teaser_poster') if m.get(key)]
+        deploy_files += [m[key] for key in ('teaser_video', 'teaser_poster', 'home_video') if m.get(key)]
     for project in P['projects']:
         deploy_files += [project['url'], project['thumbnail']]
+        deploy_files += [project[key] for key in ('home_video', 'home_poster') if project.get(key)]
         deploy_files += [figure['url'] for figure in project.get('figures', [])]
         for video in project['videos']:
             deploy_files += [video['url'], video['poster']]
