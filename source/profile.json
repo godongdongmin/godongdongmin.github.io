@@ -105,7 +105,10 @@
       "url": "research/myomimetic-exosuit/index.html",
       "thumbnail": "assets/myomimetic-poster.jpg",
       "description": "Human–exosuit co-adaptation with a shared assisted-muscle objective, evaluated through simulated muscle responses and surface EMG from seven participants across three walking environments.",
-      "video_url": "files/myomimetic-exosuit-video.mp4"
+      "video_url": "files/myomimetic-exosuit-video.mp4",
+      "teaser_video": "files/myomimetic-sim-to-real.mp4",
+      "teaser_poster": "assets/myomimetic-sim-to-real-poster.jpg",
+      "teaser_caption": "14 sec · Simulation, hardware experiments and framework overview across level walking, incline walking and stair ascent."
     },
     {
       "label": "S.2",

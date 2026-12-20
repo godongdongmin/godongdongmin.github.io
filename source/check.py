@@ -27,7 +27,8 @@ class Links(HTMLParser):
             if key in ('href', 'src', 'poster') and value:
                 self.paths.append(value)
 
-pages = {'index.html': 0, 'research/index.html': 1, 'research/myomimetic-exosuit/index.html': 1}
+teasers = sum(1 for m in profile['manuscripts'] if m.get('teaser_video'))
+pages = {'index.html': teasers, 'research/index.html': 1, 'research/myomimetic-exosuit/index.html': 1 + teasers}
 pages.update({p['url']: len(p['videos']) for p in profile['projects']})
 for relative, video_count in pages.items():
     page = ROOT/relative
@@ -38,7 +39,9 @@ for relative, video_count in pages.items():
     assert text.count('aria-current="page"') == 1, f'Missing active navigation in {relative}'
     assert 'class="brand"' not in text, f'Duplicate name in navigation: {relative}'
     if relative == 'index.html':
-        assert 'href="research/index.html#myomimetic-video">Video</a>' in text
+        for m in profile['manuscripts']:
+            if m.get('teaser_video'):
+                assert f'src="{m["teaser_video"]}"' in text and 'autoplay muted loop playsinline' in text
         prose = text.replace('<br class="sentence-break">', ' ').replace('<strong>', '').replace('</strong>', '')
         assert html.escape(profile['homepage_interest_statement'],quote=True) in prose
         assert html.escape(profile['homepage_goal_statement'],quote=True) in text
